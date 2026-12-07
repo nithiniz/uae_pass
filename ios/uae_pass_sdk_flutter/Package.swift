@@ -51,7 +51,7 @@ let package = Package(
             ],
             path: "Sources/UAEPassClient",
             resources: [
-                .process("ViewControllers")
+                .process("ViewControllers/UAEPassWebViewController.xib")
             ]
         ),
 
