@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:uae_pass_flutter/uae_pass.dart';
-import 'package:uae_pass_flutter/uae_pass_platform_interface.dart';
-import 'package:uae_pass_flutter/uae_pass_method_channel.dart';
+import 'package:uae_pass_sdk_flutter/uae_pass.dart';
+import 'package:uae_pass_sdk_flutter/uae_pass_platform_interface.dart';
+import 'package:uae_pass_sdk_flutter/uae_pass_method_channel.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 class MockUaePassPlatform
@@ -11,8 +11,15 @@ class MockUaePassPlatform
   Future<String> signIn() => Future.value('42');
 
   @override
-  Future<void> setUp(String clientId, String clientSecret, bool isProduction,
-      String urlScheme, String state, String redirectUri, String scope) {
+  Future<void> setUp(
+    String clientId,
+    String clientSecret,
+    bool isProduction,
+    String urlScheme,
+    String state,
+    String redirectUri,
+    String scope,
+  ) {
     return Future.value(null);
   }
 
@@ -27,8 +34,8 @@ class MockUaePassPlatform
     throw UnimplementedError();
   }
 
-   @override
-  Future<Map<String, String>> signDocument(String url) {
+  @override
+  Future<Map<String, String>> signDocument(String urlString) {
     // TODO: implement signOut
     throw UnimplementedError();
   }
