@@ -54,15 +54,6 @@ android {
     }
 }
 
-// Configure Kotlin compiler for both AGP 9 and AGP 8.
-project.extensions.configure(
-    org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
-) {
-    compilerOptions {
-        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
-    }
-}
-
 dependencies {
     implementation(name: 'libraryuaepass', ext: 'aar')
 
