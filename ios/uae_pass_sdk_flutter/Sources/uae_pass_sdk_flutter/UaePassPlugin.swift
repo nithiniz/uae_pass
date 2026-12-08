@@ -1,6 +1,7 @@
 import Flutter
 import UIKit
 import WebKit
+import UAEPassClient
 
 public class UaePassPlugin: NSObject, FlutterPlugin {
     private var flutterResult:FlutterResult?
@@ -136,7 +137,7 @@ public class UaePassPlugin: NSObject, FlutterPlugin {
                 }
             }
         
-        default:ß
+        default:
             self.flutterResult!(FlutterMethodNotImplemented)
         }
     }
@@ -152,7 +153,7 @@ public class UaePassPlugin: NSObject, FlutterPlugin {
             return true
         } else if url.absoluteString.contains(HandleURLScheme.externalURLSchemeFail()) {
             guard let webViewController = UserInterfaceInfo.topViewController() as? UAEPassWebViewController  else { return false}
-            webViewController.forceStop()
+            webViewController.foreceStop()
             return false
         }
         return true
