@@ -1,48 +1,35 @@
+
 group 'com.mvpapps.uae_pass_flutter'
 version '1.0-SNAPSHOT'
 
-buildscript {
-    ext.kotlin_version = '1.7.10'
-    repositories {
-        google()
-        mavenCentral()
-    }
+repositories {
+    google()
+    mavenCentral()
 
-    dependencies {
-        classpath 'com.android.tools.build:gradle:7.3.0'
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-    }
-}
-rootProject.allprojects {
-    repositories {
-        google()
-        mavenCentral()
-        flatDir {
-            dirs project(':uae_pass_flutter').file('libs')
-        }
-    }
-}
-allprojects {
-    repositories {
-        google()
-        mavenCentral()
-        maven { url 'https://maven.fabric.io/public' }
+    flatDir {
+        dirs project.file('libs')
     }
 }
 
 apply plugin: 'com.android.library'
-apply plugin: 'kotlin-android'
+
+// AGP 9 uses Built-in Kotlin.
+// Retain compatibility with AGP 8.
+def agpMajor = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION
+        .tokenize('.')[0] as int
+
+if (agpMajor < 9) {
+    apply plugin: 'org.jetbrains.kotlin.android'
+}
 
 android {
-    compileSdkVersion 31
+    namespace 'com.mvpapps.uae_pass_flutter'
+
+    compileSdk flutter.compileSdkVersion
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
-    }
-
-    kotlinOptions {
-        jvmTarget = '1.8'
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
     sourceSets {
@@ -51,19 +38,7 @@ android {
     }
 
     defaultConfig {
-        minSdkVersion 21
-    }
-
-    dependencies {
-//        implementation fileTree(dir: 'libs', include: ['*.aar'])
-        implementation(name: 'libraryuaepass', ext: 'aar')
-        implementation 'com.squareup.retrofit2:retrofit:2.9.0'
-        implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
-        implementation 'com.squareup.retrofit2:converter-scalars:2.9.0'
-        implementation 'com.google.code.gson:gson:2.8.6'
-        implementation 'com.loopj.android:android-async-http:1.4.9'
-        testImplementation 'org.jetbrains.kotlin:kotlin-test'
-        testImplementation 'org.mockito:mockito-core:5.0.0'
+        minSdk 21
     }
 
     testOptions {
@@ -71,10 +46,32 @@ android {
             useJUnitPlatform()
 
             testLogging {
-               events "passed", "skipped", "failed", "standardOut", "standardError"
-               outputs.upToDateWhen {false}
-               showStandardStreams = true
+                events "passed", "skipped", "failed", "standardOut", "standardError"
+                outputs.upToDateWhen { false }
+                showStandardStreams = true
             }
         }
     }
+}
+
+// Configure Kotlin compiler for both AGP 9 and AGP 8.
+project.extensions.configure(
+    org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
+) {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+dependencies {
+    implementation(name: 'libraryuaepass', ext: 'aar')
+
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-scalars:2.9.0'
+    implementation 'com.google.code.gson:gson:2.8.6'
+    implementation 'com.loopj.android:android-async-http:1.4.9'
+
+    testImplementation 'org.jetbrains.kotlin:kotlin-test'
+    testImplementation 'org.mockito:mockito-core:5.0.0'
 }
